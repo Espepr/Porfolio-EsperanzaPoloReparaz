@@ -1,41 +1,25 @@
-// ════════════════════════════════════════════════════════════
-//  _mainFeed.scss — Main Content Feed
-//  Covers: #works (section wrapper) and #directors (list).
-//  Grid card internals live in components/_gridCards.scss.
-// ════════════════════════════════════════════════════════════
+
 @use 'vars'   as *;
 @use 'mixins' as *;
 
-// ════════════════════════════════════════════════════════════
-//  WORKS SECTION
-// ════════════════════════════════════════════════════════════
 #works {
   padding-block-end: $space-xl;
 
-  // Works grid is styled in components/_gridCards.scss.
-  // This block only manages section-level spacing.
 }
 
-// ════════════════════════════════════════════════════════════
-//  DIRECTORS SECTION
-// ════════════════════════════════════════════════════════════
 #directors {
   position: relative;
   border-top: 1px solid $white-10;
 
-  // ── List wrapper ───────────────────────────────────────
   .directors__list {
-    display: grid;        // each <li> stacks as a row
+    display: grid;       
     border-bottom: 1px solid $white-10;
   }
 
-  // ── List item border ───────────────────────────────────
   .director {
     border-top: 1px solid $white-10;
   }
 
-  // ── Director row link ─────────────────────────────────
-  //   4-column grid: index | name | discipline | arrow
   .director__link {
     display: grid;
     grid-template-columns: fluid(2rem, 4vw, 3.5rem) 1fr auto auto;
@@ -46,7 +30,6 @@
     @include transition(background);
 
     @include below($bp-xs) {
-      // Collapse to: index | name | arrow
       grid-template-columns: auto 1fr auto;
 
       .director__discipline {
@@ -73,7 +56,6 @@
     }
   }
 
-  // ── Index number ──────────────────────────────────────
   .director__index {
     font-size: 0.6rem;
     letter-spacing: 0.2em;
@@ -81,7 +63,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  // ── Name ──────────────────────────────────────────────
   .director__name {
     font-family: $font-display;
     font-size: fluid(2rem, 5.5vw, 5rem);
@@ -90,7 +71,6 @@
     transition: transform 0.45s $ease-smooth;
   }
 
-  // ── Discipline tags ───────────────────────────────────
   .director__discipline {
     font-size: fluid(0.6rem, 1vw, 0.7rem);
     letter-spacing: 0.15em;
@@ -99,7 +79,6 @@
     text-align: right;
   }
 
-  // ── Arrow indicator ───────────────────────────────────
   .director__arrow {
     font-size: 1.1rem;
     opacity: 0;

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem \"c:\\\\Users\\\\LENOVO\\\\Desktop\\\\3º ESD\\\\2º CUATRI\\\\Programación\\\\Portfolio Espe\\\\ProyectPorfolio\\\\Portfolio\\\\assets\\\\videos\" -Recurse)",
+      "Bash(Select-Object Name, FullName)"
+    ]
+  }
+}

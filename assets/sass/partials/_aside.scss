@@ -1,14 +1,7 @@
-// ════════════════════════════════════════════════════════════
-//  _aside.scss — Sidebar / Aside Elements
-//  Covers: floating director preview, section aside labels.
-// ════════════════════════════════════════════════════════════
+
 @use 'vars'   as *;
 @use 'mixins' as *;
 
-// ════════════════════════════════════════════════════════════
-//  DIRECTOR PREVIEW PANEL
-//  Floats near cursor on desktop when hovering director rows.
-// ════════════════════════════════════════════════════════════
 .director-preview {
   position: fixed;
   top: 0;
@@ -21,7 +14,6 @@
   transform: scale(0.88);
   @include transition((opacity, transform), 0.35s, $ease-smooth);
 
-  // Only shown on desktop
   @include below($bp-md) {
     display: none;
   }
@@ -38,7 +30,7 @@
     background: linear-gradient(145deg, #1a1a1a 0%, #222 100%);
   }
 
-  .director-preview__image {
+  .director-preview__media {
     display: block;
     width: 100%;
     height: 100%;
@@ -47,22 +39,17 @@
     transition: opacity 0.25s ease;
   }
 
-  &.has-image {
-    .director-preview__image {
+  &.has-media {
+    .director-preview__media {
       opacity: 1;
     }
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  SECTION ASIDE LABELS
-//  Thin left column labels used in Manifesto and About grids.
-// ════════════════════════════════════════════════════════════
 .manifesto__aside,
 .about__aside {
   padding-block-start: 0.6rem;
 
-  // Hidden on smaller screens where grid collapses to 1 col
   @include below($bp-md) {
     display: none;
   }

@@ -1,13 +1,6 @@
-/**
- * FRESHMAN.TV — MAIN SCRIPT
- * Dependencies: GSAP 3.x + ScrollTrigger (loaded via CDN in HTML)
- */
 
 'use strict';
 
-// ════════════════════════════════════════════════════════════
-//  WAIT FOR GSAP
-// ════════════════════════════════════════════════════════════
 window.addEventListener('load', () => {
   if (typeof gsap === 'undefined') {
     console.warn('GSAP not loaded — animations disabled.');
@@ -18,23 +11,19 @@ window.addEventListener('load', () => {
   initApp();
 });
 
-// ════════════════════════════════════════════════════════════
-//  APP ENTRY
-// ════════════════════════════════════════════════════════════
-function initApp() {
+async function initApp() {
   initPreloader();
   initCursor();
   initHeader();
   initMobileMenu();
   initHeroVideo();
   initScrollAnimations();
+  await loadTrabajosDestacados();
   initDirectorsHover();
+  initWorksHover();
   initStatCounters();
 }
 
-// ════════════════════════════════════════════════════════════
-//  HERO VIDEO
-// ════════════════════════════════════════════════════════════
 function initHeroVideo() {
   const heroVideo = document.querySelector('.hero__video');
   if (!heroVideo) return;
@@ -42,9 +31,6 @@ function initHeroVideo() {
   heroVideo.playbackRate = 0.5;
 }
 
-// ════════════════════════════════════════════════════════════
-//  PRELOADER
-// ════════════════════════════════════════════════════════════
 function initPreloader() {
   const preloader  = document.getElementById('preloader');
   const counter    = document.getElementById('counter');
@@ -87,9 +73,6 @@ function initPreloader() {
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  HERO ENTRANCE
-// ════════════════════════════════════════════════════════════
 function initHeroEntrance() {
   const inners   = document.querySelectorAll('.headline__inner');
   const eyebrow  = document.querySelector('.hero__eyebrow');
@@ -120,9 +103,6 @@ function initHeroEntrance() {
   }, '-=0.5');
 }
 
-// ════════════════════════════════════════════════════════════
-//  CURSOR
-// ════════════════════════════════════════════════════════════
 function initCursor() {
   const cursor = document.getElementById('cursor');
   if (!cursor || window.innerWidth <= 1024) return;
@@ -141,7 +121,6 @@ function initCursor() {
     gsap.set(dot, { x: mouseX, y: mouseY });
   });
 
-  // Lag ring behind dot
   const animateRing = () => {
     ringX += (mouseX - ringX) * 0.12;
     ringY += (mouseY - ringY) * 0.12;
@@ -150,43 +129,41 @@ function initCursor() {
   };
   animateRing();
 
-  // Hover state
-  const interactives = document.querySelectorAll('a, button, .work-card, .director__link');
-  interactives.forEach((el) => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('is-hovering'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('is-hovering'));
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest('a, button, .work-card, .director__link')) {
+      cursor.classList.add('is-hovering');
+    }
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest('a, button, .work-card, .director__link')) {
+      cursor.classList.remove('is-hovering');
+    }
   });
 
   document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
   document.addEventListener('mouseenter', () => cursor.classList.remove('is-hidden'));
 }
 
-// ════════════════════════════════════════════════════════════
-//  HEADER — hide while scrolling, show when scrolling stops
-// ════════════════════════════════════════════════════════════
 function initHeader() {
   const header = document.getElementById('header');
   if (!header) return;
 
   let lastY = window.scrollY;
-  let revealTimer = null;
+  const threshold = 8;
 
   window.addEventListener(
     'scroll',
     () => {
       const y = window.scrollY;
-      const isVerticalScroll = Math.abs(y - lastY) > 1;
+      const delta = y - lastY;
 
-      if (isVerticalScroll && y > 8) {
+      if (y <= threshold) {
+        header.classList.remove('is-hidden');
+      } else if (delta > 0) {
         header.classList.add('is-hidden');
-      } else if (y <= 8) {
+      } else if (delta < 0) {
         header.classList.remove('is-hidden');
       }
-
-      window.clearTimeout(revealTimer);
-      revealTimer = window.setTimeout(() => {
-        header.classList.remove('is-hidden');
-      }, 160);
 
       lastY = y;
     },
@@ -194,9 +171,6 @@ function initHeader() {
   );
 }
 
-// ════════════════════════════════════════════════════════════
-//  MOBILE MENU
-// ════════════════════════════════════════════════════════════
 function initMobileMenu() {
   const toggle = document.getElementById('menuToggle');
   const menu   = document.getElementById('mobileMenu');
@@ -207,7 +181,6 @@ function initMobileMenu() {
   const open = () => {
     isOpen = true;
     menu.hidden = false;
-    // Force reflow so transition fires
     menu.getBoundingClientRect();
     menu.removeAttribute('hidden');
     toggle.setAttribute('aria-expanded', 'true');
@@ -218,11 +191,8 @@ function initMobileMenu() {
     isOpen = false;
     toggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    // Let CSS transition finish before hiding
     const onEnd = () => {
-      if (!isOpen) {
-        menu.setAttribute('hidden', '');
-      }
+      if (!isOpen) menu.setAttribute('hidden', '');
       menu.removeEventListener('transitionend', onEnd);
     };
     menu.addEventListener('transitionend', onEnd);
@@ -230,21 +200,15 @@ function initMobileMenu() {
   };
 
   toggle.addEventListener('click', () => (isOpen ? close() : open()));
-
   menu.querySelectorAll('.mobile-nav__link').forEach((link) =>
     link.addEventListener('click', close)
   );
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) close();
   });
 }
 
-// ════════════════════════════════════════════════════════════
-//  SCROLL ANIMATIONS
-// ════════════════════════════════════════════════════════════
 function initScrollAnimations() {
-  // Work cards — staggered fade + slide
   gsap.from('.work-card', {
     scrollTrigger: {
       trigger: '#works .works__grid',
@@ -257,7 +221,6 @@ function initScrollAnimations() {
     ease: 'power3.out',
   });
 
-  // Manifesto quote
   splitReveal('.manifesto__quote', {
     scrollTrigger: {
       trigger: '#manifesto',
@@ -265,7 +228,6 @@ function initScrollAnimations() {
     },
   });
 
-  // Stats row
   gsap.from('.stat', {
     scrollTrigger: {
       trigger: '.manifesto__stats',
@@ -278,20 +240,6 @@ function initScrollAnimations() {
     ease: 'power2.out',
   });
 
-  // Director rows
-  gsap.from('.director', {
-    scrollTrigger: {
-      trigger: '.directors__list',
-      start: 'top 78%',
-    },
-    opacity: 0,
-    x: -50,
-    duration: 0.7,
-    stagger: 0.1,
-    ease: 'power2.out',
-  });
-
-  // About headline
   splitReveal('.about__headline', {
     scrollTrigger: {
       trigger: '#about',
@@ -299,7 +247,6 @@ function initScrollAnimations() {
     },
   });
 
-  // About body copy
   gsap.from('.about__text', {
     scrollTrigger: {
       trigger: '.about__text',
@@ -311,7 +258,6 @@ function initScrollAnimations() {
     ease: 'power2.out',
   });
 
-  // Footer wordmark
   gsap.from('.footer__wordmark', {
     scrollTrigger: {
       trigger: '#contact',
@@ -323,7 +269,6 @@ function initScrollAnimations() {
     ease: 'power3.out',
   });
 
-  // Footer email
   gsap.from('.footer__email', {
     scrollTrigger: {
       trigger: '.footer__contact',
@@ -336,7 +281,6 @@ function initScrollAnimations() {
   });
 }
 
-// ── Helper: reveal element with clip-path ─────────────────
 function splitReveal(selector, gsapVars) {
   const el = document.querySelector(selector);
   if (!el) return;
@@ -350,9 +294,54 @@ function splitReveal(selector, gsapVars) {
   });
 }
 
-// ════════════════════════════════════════════════════════════
-//  DIRECTORS HOVER PREVIEW
-// ════════════════════════════════════════════════════════════
+const FALLBACK_DESTACADOS = [
+  { index: '01', name: 'BandCamp',            discipline: 'Plataforma musical',      year: '2026', href: 'trabajos/trabajosDestacados.html', video: 'assets/videos/1.mp4' },
+  { index: '02', name: 'Rakuten TV',           discipline: 'Plataforma de Streaming', year: '2026', href: '#',                           video: 'assets/videos/2.mp4' },
+  { index: '03', name: 'Disociar',             discipline: 'Proyecto Editorial',       year: '2026', href: '#',                           video: 'assets/videos/3.mp4' },
+  { index: '04', name: 'Crisis existenciales', discipline: 'Fanzine',                 year: '2025', href: '#',                           video: 'assets/videos/4.mp4' },
+  { index: '05', name: 'Octopus',              discipline: 'Fotografía',              year: '2025', href: '#',                           video: 'assets/videos/5.mp4' },
+];
+
+async function loadTrabajosDestacados() {
+  const list = document.querySelector('.directors__list');
+  if (!list) return;
+
+  let items;
+  try {
+    const res = await fetch('data/trabajos-destacados.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    items = await res.json();
+  } catch {
+    items = FALLBACK_DESTACADOS;
+  }
+
+  list.innerHTML = items.map((item) => `
+    <li class="director" role="listitem">
+      <a href="${item.href}"
+         class="director__link"
+         aria-label="${item.name} — ${item.discipline}"
+         data-video="${item.video}">
+        <span class="director__index">${item.index}</span>
+        <span class="director__name">${item.name}</span>
+        <span class="director__discipline">${item.discipline}</span>
+        <span class="director__arrow" aria-hidden="true">${item.year}</span>
+      </a>
+    </li>
+  `).join('');
+
+  gsap.from('.director', {
+    scrollTrigger: {
+      trigger: '.directors__list',
+      start: 'top 78%',
+    },
+    opacity: 0,
+    x: -50,
+    duration: 0.7,
+    stagger: 0.1,
+    ease: 'power2.out',
+  });
+}
+
 function initDirectorsHover() {
   const preview   = document.getElementById('directorPreview');
   const directors = document.querySelectorAll('.director__link');
@@ -362,38 +351,43 @@ function initDirectorsHover() {
 
   const colors = ['#1a1a1a', '#141414', '#0d0d0d', '#181818', '#111'];
   const inner  = preview.querySelector('.director-preview__inner');
-  const image  = preview.querySelector('.director-preview__image');
+  const media  = preview.querySelector('.director-preview__media');
 
   directors.forEach((link, i) => {
     link.addEventListener('pointerenter', () => {
-      const previewSrc = link.dataset.previewSrc;
       inner.style.background = `linear-gradient(145deg, ${colors[i % colors.length]} 0%, #222 100%)`;
 
-      if (image && previewSrc) {
-        image.src = previewSrc;
-        image.alt = link.textContent.trim();
-        preview.classList.add('has-image');
-      } else if (image) {
-        image.removeAttribute('src');
-        image.alt = '';
-        preview.classList.remove('has-image');
+      const videoSrc = link.dataset.video;
+      if (media && videoSrc) {
+        if (media.src !== new URL(videoSrc, window.location.href).href) {
+          media.src = videoSrc;
+        }
+        media.currentTime = 0;
+        media.play().catch(() => {});
+        preview.classList.add('has-media');
+      } else if (media) {
+        media.pause();
+        media.removeAttribute('src');
+        media.load();
+        preview.classList.remove('has-media');
       }
 
       preview.setAttribute('aria-hidden', 'false');
       preview.classList.add('is-visible');
     });
+
     link.addEventListener('pointerleave', () => {
+      if (media) {
+        media.pause();
+        media.currentTime = 0;
+      }
       preview.classList.remove('is-visible');
-      preview.classList.remove('has-image');
+      preview.classList.remove('has-media');
       preview.setAttribute('aria-hidden', 'true');
     });
   });
 
-  // Follow cursor with slight lag via GSAP
-  let previewX = 0;
-  let previewY = 0;
-  let mouseX   = 0;
-  let mouseY   = 0;
+  let previewX = 0, previewY = 0, mouseX = 0, mouseY = 0;
 
   document.addEventListener('pointermove', (e) => {
     mouseX = e.clientX + 28;
@@ -409,9 +403,63 @@ function initDirectorsHover() {
   followMouse();
 }
 
-// ════════════════════════════════════════════════════════════
-//  STAT COUNTERS (animate numbers when in view)
-// ════════════════════════════════════════════════════════════
+function initWorksHover() {
+  const preview = document.getElementById('workPreview');
+  const cards   = document.querySelectorAll('.work-card[data-video]');
+
+  if (!preview || !cards.length) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const inner = preview.querySelector('.director-preview__inner');
+  const media = preview.querySelector('.director-preview__media');
+
+  const colors = ['#1a1a1a', '#141414', '#0d0d0d', '#181818', '#111', '#0f0f0f'];
+
+  cards.forEach((card, i) => {
+    card.addEventListener('pointerenter', () => {
+      inner.style.background = `linear-gradient(145deg, ${colors[i % colors.length]} 0%, #222 100%)`;
+
+      const videoSrc = card.dataset.video;
+      if (media && videoSrc) {
+        if (media.src !== new URL(videoSrc, window.location.href).href) {
+          media.src = videoSrc;
+        }
+        media.currentTime = 0;
+        media.play().catch(() => {});
+        preview.classList.add('has-media');
+      }
+
+      preview.setAttribute('aria-hidden', 'false');
+      preview.classList.add('is-visible');
+    });
+
+    card.addEventListener('pointerleave', () => {
+      if (media) {
+        media.pause();
+        media.currentTime = 0;
+      }
+      preview.classList.remove('is-visible');
+      preview.classList.remove('has-media');
+      preview.setAttribute('aria-hidden', 'true');
+    });
+  });
+
+  let previewX = 0, previewY = 0, mouseX = 0, mouseY = 0;
+
+  document.addEventListener('pointermove', (e) => {
+    mouseX = e.clientX + 28;
+    mouseY = e.clientY - preview.offsetHeight / 2;
+  });
+
+  const followMouse = () => {
+    previewX += (mouseX - previewX) * 0.1;
+    previewY += (mouseY - previewY) * 0.1;
+    gsap.set(preview, { x: previewX, y: previewY });
+    requestAnimationFrame(followMouse);
+  };
+  followMouse();
+}
+
 function initStatCounters() {
   const statNumbers = document.querySelectorAll('.stat__number[data-target]');
 

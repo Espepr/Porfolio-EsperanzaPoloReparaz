@@ -1,15 +1,12 @@
-// ════════════════════════════════════════════════════════════
-//  components/_gridCards.scss — Works Grid & Card Component
-// ════════════════════════════════════════════════════════════
+
 @use '../vars'   as *;
 @use '../mixins' as *;
 
-// ── Works Grid ───────────────────────────────────────────────
 .works__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: $white-10;     // gap color trick: parent bg shows through gaps
+  background: $white-10;
   margin-block-start: 1px;
 
   @include below($bp-md) {
@@ -21,7 +18,6 @@
   }
 }
 
-// ── Work Card ────────────────────────────────────────────────
 .work-card {
   background: $black;
   display: grid;
@@ -30,7 +26,6 @@
   position: relative;
   cursor: none;
 
-  // ── Featured variant: double height ──────────────────────
   &--tall {
     grid-row: span 2;
 
@@ -47,14 +42,12 @@
     }
   }
 
-  // ── Media container ──────────────────────────────────────
   .work-card__media {
     overflow: hidden;
     aspect-ratio: 16 / 9;
     position: relative;
   }
 
-  // ── Visual placeholder (replaces real image/video) ───────
   .work-card__visual {
     width: 100%;
     height: 100%;
@@ -64,7 +57,6 @@
     transition: transform 0.7s $ease-smooth;
     position: relative;
 
-    // Ghost letter watermark
     &::after {
       content: attr(data-letter);
       font-family: $font-display;
@@ -73,7 +65,6 @@
       line-height: 1;
     }
 
-    // Hover highlight overlay
     &::before {
       content: '';
       position: absolute;
@@ -93,7 +84,6 @@
     transition: transform 0.7s $ease-smooth;
   }
 
-  // ── Card footer ──────────────────────────────────────────
   .work-card__footer {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -113,7 +103,7 @@
   .work-card__copy {
     display: grid;
     gap: 0.3rem;
-    min-width: 0;          // allows truncation inside grid
+    min-width: 0;
   }
 
   .work-card__title {
@@ -139,7 +129,6 @@
     transition: opacity 0.3s ease, transform 0.3s $ease-smooth;
   }
 
-  // ── Hover / Focus state ──────────────────────────────────
   &:hover,
   &:focus-visible {
     .work-card__visual,

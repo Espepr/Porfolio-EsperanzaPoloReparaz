@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto editorial”">
+  <title>Esperanza</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garant:ital,wght@0,300;0,400;1,300;1,400&family=Syne:wght@700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,300&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+
+<body class="work-page">
+
+ 
+  <div id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <header id="header" class="work-header" role="banner">
+    <div class="header__grid">
+      <a href="../index.html" class="header__logo" aria-label="Esperanza â€” Inicio">Esperanza</a>
+
+      <nav class="header__nav" aria-label="Primary navigation">
+        <a href="../index.html#directors" class="nav__link">Destacados</a>
+        <a href="../index.html#works" class="nav__link">Trabajos</a>
+        <a href="#contact" class="nav__link">Contacto</a>
+      </nav>
+
+      <button class="header__burger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="work-menu" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="../index.html#directors" class="mobile-nav__link">Destacados</a>
+      <a href="../index.html#works" class="mobile-nav__link">Trabajos</a>
+      <a href="#contact" class="mobile-nav__link">Contacto</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <span>Portfolio 2026 Esperanza</span>
+      <span>Madrid · Barcelona · Oporto</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <section class="work-hero" id="workHero" aria-labelledby="work-title">
+
+      <div class="work-hero__director">
+        <span class="director-credit">Rediseño de marca</span>
+      </div>
+
+      <div class="work-hero__video-wrap">
+        <div class="work-video" id="workVideo" role="button" tabindex="0" aria-label="Ver proyecto Marc Williams">
+          <div class="work-video__thumb">
+
+            <button class="work-video__play" aria-label="Play video">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+
+            <span class="work-video__time" aria-hidden="true">02:34</span>
+
+            <div class="work-video__bar" aria-hidden="true"></div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="work-overview" id="workOverview">
+        <span class="work-overview__label">(oVeRVIeW)</span>
+        <p class="work-overview__text">
+          Direccion visual para una pieza editorial con ritmo cinematografico.<br>
+          Imagen, movimiento y composicion para una identidad en constante evolucion.
+        </p>
+      </div>
+
+    </section>
+
+    <footer id="contact" role="contentinfo">
+      <div class="footer__grid">
+        <div class="footer__top">
+          <div class="footer__contact">
+            <span class="footer__contact-label">Start a Project</span>
+            <a href="mailto:info@esperanza.studio" class="footer__email">info@esperanza.studio</a>
+          </div>
+          <div class="footer__wordmark-wrap">
+            <span class="footer__wordmark" aria-label="Esperanza">ESPERANZA</span>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span class="footer__copy">© 2026 Esperanza. Todos los derechos reservados.</span>
+          <nav class="footer__social" aria-label="Social links">
+            <a href="#" class="footer__social-link">Instagram</a>
+            <a href="#" class="footer__social-link">Vimeo</a>
+            <a href="#" class="footer__social-link">LinkedIn</a>
+          </nav>
+          <span class="footer__offices">Madrid · París · Venezuela</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../app/work.js" defer></script>
+
+</body>
+</html>

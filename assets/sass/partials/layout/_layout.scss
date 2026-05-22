@@ -1,13 +1,7 @@
-// ════════════════════════════════════════════════════════════
-//  layout/_layout.scss — Structural Chrome
-//  Covers: preloader, cursor, header, mobile menu,
-//          footer, noise overlay, section header component.
-// ════════════════════════════════════════════════════════════
+
 @use '../vars'   as *;
 @use '../mixins' as *;
 
-// ── Noise Overlay ────────────────────────────────────────────
-//   Grain texture over the entire page for depth.
 body::before {
   content: '';
   position: fixed;
@@ -19,9 +13,6 @@ body::before {
   background-size: 300px 300px;
 }
 
-// ════════════════════════════════════════════════════════════
-//  PRELOADER
-// ════════════════════════════════════════════════════════════
 #preloader {
   position: fixed;
   inset: 0;
@@ -80,9 +71,6 @@ body::before {
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  CUSTOM CURSOR  (desktop only, hidden on touch)
-// ════════════════════════════════════════════════════════════
 #cursor {
   position: fixed;
   top: 0;
@@ -125,9 +113,6 @@ body::before {
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  HEADER
-// ════════════════════════════════════════════════════════════
 #header {
   position: fixed;
   inset-block-start: 0;
@@ -141,7 +126,6 @@ body::before {
     transform: translateY(-100%);
   }
 
-  // 3-column grid: logo | spacer | nav/burger
   .header__grid {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -157,7 +141,6 @@ body::before {
     line-height: 1;
   }
 
-  // Desktop nav: 4 equal auto columns
   .header__nav {
     display: grid;
     grid-template-columns: repeat(3, auto);
@@ -193,7 +176,6 @@ body::before {
     }
   }
 
-  // Mobile burger button
   .header__burger {
     display: none;
     justify-self: end;
@@ -228,9 +210,6 @@ body::before {
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  MOBILE MENU
-// ════════════════════════════════════════════════════════════
 #mobileMenu {
   position: fixed;
   inset: 0;
@@ -244,7 +223,6 @@ body::before {
   transform: translateY(-105%);
   transition: transform 0.7s $ease-expo;
 
-  // hidden attribute: keep display:grid so CSS transition works
   &[hidden] {
     display: grid;
     visibility: hidden;
@@ -287,9 +265,6 @@ body::before {
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  FOOTER  (#contact)
-// ════════════════════════════════════════════════════════════
 #contact {
   border-top: 1px solid $white-15;
   padding-inline: $gutter;
@@ -300,7 +275,6 @@ body::before {
     gap: $space-xl;
   }
 
-  // Top row: email CTA + wordmark
   .footer__top {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -357,7 +331,6 @@ body::before {
     }
   }
 
-  // Bottom row: copy | social | offices
   .footer__bottom {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -404,9 +377,6 @@ body::before {
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  SECTION HEADER  (shared component, used in Works & Directors)
-// ════════════════════════════════════════════════════════════
 .section__header {
   display: grid;
   grid-template-columns: 1fr auto;

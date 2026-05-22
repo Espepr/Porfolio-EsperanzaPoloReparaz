@@ -1,14 +1,7 @@
-// ════════════════════════════════════════════════════════════
-//  pages/_profile.scss — Page-Level Sections
-//  Covers: #hero, #manifesto, #about.
-//  These are full-bleed content sections specific to this page.
-// ════════════════════════════════════════════════════════════
+
 @use '../vars'   as *;
 @use '../mixins' as *;
 
-// ════════════════════════════════════════════════════════════
-//  HERO
-// ════════════════════════════════════════════════════════════
 #hero {
   height: 100vh;
   min-height: 100vh;
@@ -18,7 +11,7 @@
   min-height: 100dvh;
   position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;   // content | ticker
+  grid-template-rows: minmax(0, 1fr) auto;
   overflow: hidden;
 
   .hero__video,
@@ -40,8 +33,6 @@
     pointer-events: none;
   }
 
-  // ── Inner grid ─────────────────────────────────────────
-  //   4 rows: eyebrow | headline | meta | scroll indicator
   .hero__grid {
     display: grid;
     align-content: stretch;
@@ -56,7 +47,6 @@
     gap: clamp(0.45rem, 2svh, 1.35rem);
   }
 
-  // ── Eyebrow ────────────────────────────────────────────
   .hero__eyebrow {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -69,20 +59,19 @@
     overflow: hidden;
   }
 
-  // ── Headline ───────────────────────────────────────────
   .hero__headline {
-    margin-top: -5rem;
+    margin-top: 0;
     display: grid;
-    grid-template-rows: repeat(3, auto);
-    align-self: center;
-    align-content: center;
+    grid-template-rows: auto;
+    align-self: end;
+    align-content: end;
     gap: 0;
     min-height: 0;
     line-height: 1;
     padding-inline-start: clamp(0.25rem, 0.9vw, 0.9rem);
+    margin-block-end: clamp(1rem, 3.5vh, 2.25rem);
   }
 
-  // Each line clips its overflow so text can animate in from below
   .headline__line {
     display: grid;
     align-items: end;
@@ -101,7 +90,6 @@
       white-space: nowrap;
     }
 
-    // Serif italic variant for the middle "The"
     &--serif .headline__inner {
       font-family: $font-serif;
       font-style: italic;
@@ -112,8 +100,7 @@
     }
 
     &[data-line='0'] {
-      margin-block-start: 6rem;
-      margin-block-end: clamp(0rem, 2.8svh, 2.35rem);
+      margin-block: 0;
     }
 
     &[data-line='1'] {
@@ -127,8 +114,7 @@
     }
 
     &[data-line='2'] {
-      margin-block-start: 0;
-      margin-block-end: 0;
+      margin-block: 0;
 
       .headline__inner {
         letter-spacing: 0.045em;
@@ -136,7 +122,6 @@
     }
   }
 
-  // ── Meta row: tagline + CTA ────────────────────────────
   .hero__meta {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -155,7 +140,6 @@
     max-width: 380px;
   }
 
-  // ── Scroll indicator ───────────────────────────────────
   .hero__scroll {
     display: grid;
     grid-template-columns: auto auto;
@@ -181,7 +165,6 @@
   }
 }
 
-// Scroll indicator keyframe
 @keyframes scroll-pulse {
   0%,
   100% {
@@ -196,15 +179,11 @@
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  MANIFESTO
-// ════════════════════════════════════════════════════════════
 #manifesto {
   padding-inline: $gutter;
   padding-block: $space-2xl;
   border-top: 1px solid $white-10;
 
-  // ── 2-column grid: aside label | content ───────────────
   .manifesto__grid {
     display: grid;
     grid-template-columns: fluid(8rem, 18vw, 16rem) 1fr;
@@ -217,7 +196,6 @@
     }
   }
 
-  // ── Quote ──────────────────────────────────────────────
   .manifesto__quote {
     font-family: $font-serif;
     font-size: fluid(1.4rem, 3.2vw, 2.9rem);
@@ -228,7 +206,6 @@
     quotes: none;
   }
 
-  // ── Stats row ──────────────────────────────────────────
   .manifesto__stats {
     grid-column: 2;
     display: grid;
@@ -249,7 +226,6 @@
     }
   }
 
-  // ── Individual stat ────────────────────────────────────
   .stat {
     display: grid;
     gap: 0.5rem;
@@ -277,15 +253,11 @@
   }
 }
 
-// ════════════════════════════════════════════════════════════
-//  ABOUT
-// ════════════════════════════════════════════════════════════
 #about {
   padding-inline: $gutter;
   padding-block: $space-2xl;
   border-top: 1px solid $white-10;
 
-  // ── 2-column grid: aside label | body ──────────────────
   .about__grid {
     display: grid;
     grid-template-columns: fluid(8rem, 18vw, 16rem) 1fr;
@@ -301,7 +273,6 @@
     gap: $space-lg;
   }
 
-  // ── Headline ───────────────────────────────────────────
   .about__headline {
     font-family: $font-serif;
     font-size: fluid(1.4rem, 3vw, 2.6rem);
@@ -310,7 +281,6 @@
     line-height: 1.45;
   }
 
-  // ── Text + CTA side by side ────────────────────────────
   .about__text-row {
     display: grid;
     grid-template-columns: 1fr auto;

@@ -1,0 +1,42 @@
+[
+  {
+    "index": "01",
+    "name": "BandCamp",
+    "discipline": "Plataforma musical",
+    "year": "2026",
+    "href": "trabajos/trabajosDestacados.html",
+    "video": "assets/videos/1.mp4"
+  },
+  {
+    "index": "02",
+    "name": "Rakuten TV",
+    "discipline": "Plataforma de Streaming",
+    "year": "2026",
+    "href": "#",
+    "video": "assets/videos/2.mp4"
+  },
+  {
+    "index": "03",
+    "name": "Disociar",
+    "discipline": "Proyecto Editorial",
+    "year": "2026",
+    "href": "#",
+    "video": "assets/videos/3.mp4"
+  },
+  {
+    "index": "04",
+    "name": "Crisis existenciales",
+    "discipline": "Fanzine",
+    "year": "2025",
+    "href": "#",
+    "video": "assets/videos/4.mp4"
+  },
+  {
+    "index": "05",
+    "name": "Octopus",
+    "discipline": "Fotografía",
+    "year": "2025",
+    "href": "#",
+    "video": "assets/videos/5.mp4"
+  }
+]

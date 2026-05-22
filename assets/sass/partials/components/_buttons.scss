@@ -1,11 +1,7 @@
-// ════════════════════════════════════════════════════════════
-//  components/_buttons.scss — Button Variants
-// ════════════════════════════════════════════════════════════
+
 @use '../vars'   as *;
 @use '../mixins' as *;
 
-// ── Outlined Button ──────────────────────────────────────────
-//   Used in: Hero CTA
 .btn-outline {
   display: inline-grid;
   place-items: center;
@@ -28,8 +24,6 @@
   }
 }
 
-// ── Text Button (underline style) ────────────────────────────
-//   Used in: About section CTA
 .btn-text {
   display: inline-block;
   font-size: fluid(0.6rem, 1vw, 0.7rem);

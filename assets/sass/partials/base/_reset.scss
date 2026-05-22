@@ -1,9 +1,6 @@
-// ════════════════════════════════════════════════════════════
-//  base/_reset.scss — CSS Reset & Base Defaults
-// ════════════════════════════════════════════════════════════
+
 @use '../vars' as *;
 
-// ── Box Model ────────────────────────────────────────────────
 *,
 *::before,
 *::after {
@@ -12,7 +9,6 @@
   box-sizing: border-box;
 }
 
-// ── Root ─────────────────────────────────────────────────────
 html {
   scroll-behavior: smooth;
   font-size: 16px;
@@ -21,7 +17,6 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-// ── Body ─────────────────────────────────────────────────────
 body {
   background: $black;
   color: $white;
@@ -29,14 +24,13 @@ body {
   font-weight: 300;
   line-height: 1.6;
   overflow-x: hidden;
-  cursor: none; // replaced by custom cursor on desktop
+  cursor: none;
 
   &.is-loading {
     overflow: hidden;
   }
 }
 
-// ── Elements ─────────────────────────────────────────────────
 a {
   color: inherit;
   text-decoration: none;
@@ -70,13 +64,11 @@ blockquote {
   }
 }
 
-// ── Focus Visible ─────────────────────────────────────────────
 :focus-visible {
   outline: 2px solid $white;
   outline-offset: 3px;
 }
 
-// ── Selection ────────────────────────────────────────────────
 ::selection {
   background: $white;
   color: $black;
